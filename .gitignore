@@ -1,0 +1,7 @@
+secrets.h
+
+build/
+.pio/
+*.bin
+*.elf
+*.hex
