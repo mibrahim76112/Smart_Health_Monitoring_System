@@ -60,12 +60,6 @@ All the live values show up in the Blynk dashboard on these virtual pins:
 
 `secrets.h` is in `.gitignore` so your credentials stay off GitHub. Don't commit it.
 
-## Note on credentials
-
-The very first version of this had the Blynk token and WiFi password written straight
-into the sketch. That's fine on a bench but obviously not something you want in a public
-repo, so they've been moved into `secrets.h`. If you're reusing an old token that was
-public at some point, regenerate a new one in Blynk to be safe.
 
 ## Report
 
