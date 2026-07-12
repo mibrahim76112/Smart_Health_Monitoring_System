@@ -8,6 +8,21 @@ It runs the sensor readings as separate FreeRTOS tasks instead of doing everythi
 in `loop()`, mostly because we wanted each sensor to update on its own timing and
 not block the others.
 
+## How it works
+
+![System flowchart](Flowchart.jpeg)
+
+The flow is straightforward:
+
+1. **Sensors** – four sensors (heartbeat, gas/smoke, ultrasonic and GPS) feed their
+   readings into the ESP32.
+2. **ESP-32 (priority handler)** – each sensor runs as its own FreeRTOS task with its
+   own priority, so readings update independently without blocking each other.
+3. **Output** – the processed values are pushed out two ways: shown on the sensor data
+   display and sent up to the cloud server / Blynk mobile app for remote monitoring.
+4. **Threshold check** – every reading is compared against its threshold. If a value
+   goes over the limit, the on-board **emergency warning** (LED / buzzer) is triggered.
+
 ## What it does
 
 - **Heartbeat sensor** – reads a pulse sensor on an analog pin and sends the value to Blynk.
